@@ -45,7 +45,7 @@ jobs:
 
             - name: test code
               run: |
-                chmod -r +x env/bin/pytest
+                chmod +x env/bin/pytest
                 env/bin/pytest test_code.py
 
     linter-code:
@@ -65,5 +65,5 @@ jobs:
 
             - name: test code
               run: |
-                chmod -r +x env/bin/pylint
+                chmod +x env/bin/pylint
                 env/bin/pylint *.py
