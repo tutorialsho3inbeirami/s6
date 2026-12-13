@@ -23,9 +23,24 @@ jobs:
                 source env/bin/activate
                 pip install -r req.txt
 
-            - uses: actions/upload-artifact@v7
+            - name: upload artifact
+              uses: actions/upload-artifact@v7
+              with:
+                name: python-env
+                path: ./
+    test-code:
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: download artifact
+              uses: actions/download-artifact@v7
               with:
                 name: python-env
                 path: ./
 
+            - name: ls
+              run: |
+                tree -L 2
+                ls -ltrla
 
+            
