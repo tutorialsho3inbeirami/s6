@@ -30,17 +30,36 @@ jobs:
                 path: ./
     test-code:
         runs-on: ubuntu-latest
+        needs: setup-python-env
 
         steps:
             - name: download artifact
               uses: actions/download-artifact@v7
               with:
                 name: python-env
-                path: ./
 
             - name: ls
               run: |
                 tree -L 2
                 ls -ltrla
 
-            
+            - name: test code
+              run: pytest test_code.py
+
+    linter-code:
+        runs-on: ubuntu-latest
+        needs: setup-python-env
+
+        steps:
+            - name: download artifact
+              uses: actions/download-artifact@v7
+              with:
+                name: python-env
+
+            - name: ls
+              run: |
+                tree -L 2
+                ls -ltrla
+
+            - name: test code
+              run: pylint *.py
