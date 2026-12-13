@@ -68,7 +68,7 @@ jobs:
                 chmod -R +x env/
                 env/bin/pylint *.py
     build:
-
+      needs: 
       strategy:
           matrix:
               os: [ubuntu-latest windows-latest  ]
@@ -87,6 +87,14 @@ jobs:
           - name: install pyinstaller
             run: pip install pyinstaller
 
-          # - name: build executable files 
-          #   run: if ${{matrix.os}} == 
-          #   pyinstall --distpath dist_ubuntu --onefile --target-architecture x86_64 --name output code.py
+          - name: build executable files 
+            run: |
+              if [[ ${{matrix.os}} == ubuntu-latest ]]; then 
+                pyinstall --distpath dist-ubuntu-latest --onefile --target-architecture x86_64 --name code_x86_64 code.py
+
+              elif [[${{matrix.os}} == windows-latest]]; then
+                pyinstall --distpath dist-windows-latest --onefile --target-architecture x86_64 --name code_x86_64 code.py
+              fi
+
+          - name: ls
+            run: tree -L 3
