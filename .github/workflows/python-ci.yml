@@ -44,7 +44,9 @@ jobs:
                 ls -ltrla
 
             - name: test code
-              run: env/bin/pytest test_code.py
+              run: |
+                chmod -r +x env/bin/pytest
+                env/bin/pytest test_code.py
 
     linter-code:
         runs-on: ubuntu-latest
@@ -62,4 +64,6 @@ jobs:
                 ls -ltrla
 
             - name: test code
-              run: env/bin/pylint *.py
+              run: |
+                chmod -r +x env/bin/pylint
+                env/bin/pylint *.py
