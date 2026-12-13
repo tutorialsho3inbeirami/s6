@@ -44,7 +44,7 @@ jobs:
                 ls -ltrla
 
             - name: test code
-              run: pytest test_code.py
+              run: env/bin/pytest test_code.py
 
     linter-code:
         runs-on: ubuntu-latest
@@ -62,4 +62,4 @@ jobs:
                 ls -ltrla
 
             - name: test code
-              run: pylint *.py
+              run: env/bin/pylint *.py
