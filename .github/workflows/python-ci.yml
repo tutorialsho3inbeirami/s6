@@ -86,5 +86,5 @@ jobs:
             run: pip install pyinstaller
 
           - name: build executable files 
-            run: pyinstall --distpath dist-${{matrix.os}}_x8664 --onefile --target-architecture x86_64 --name code_x86_64 code.py
+            run: pyinstaller --distpath dist-${{matrix.os}}_x8664 --onefile --target-architecture x86_64 --name code_x86_64 code.py
 
