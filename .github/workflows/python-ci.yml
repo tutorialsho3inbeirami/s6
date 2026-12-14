@@ -2,7 +2,11 @@ name: python CI
 
 on:
     push:
-        branches: [main]
+        paths: 
+          - "*.py"
+          - ".github/workflows/python-ci.yml"
+    release:
+      types: [published]
     
 
 jobs:
@@ -38,11 +42,6 @@ jobs:
               with:
                 name: python-env
 
-            - name: ls
-              run: |
-                tree -L 2
-                ls -ltrla
-
             - name: test code
               run: |
                 chmod -R +x env/
@@ -58,22 +57,21 @@ jobs:
               with:
                 name: python-env
 
-            - name: ls
-              run: |
-                tree -L 2
-                ls -ltrla
 
             - name: test code
               run: |
                 chmod -R +x env/
                 env/bin/pylint *.py
     build:
+      if: github.event_name == 'release'  && github.event.action == 'published'
       needs: test-code
+
+      runs-on: ${{matrix.os}}
       strategy:
           matrix:
               os: [ubuntu-latest windows-latest  ]
 
-      runs-on: ${{matrix.os}}
+
 
       steps:
           - name: chackout code
