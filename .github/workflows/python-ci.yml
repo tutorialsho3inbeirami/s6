@@ -5,6 +5,9 @@ on:
         paths: 
           - "*.py"
           - ".github/workflows/python-ci.yml"
+
+        tags-ignore:
+          - "*"
     release:
       types: [published]
     
@@ -86,5 +89,15 @@ jobs:
             run: pip install pyinstaller
 
           - name: build executable files 
-            run: pyinstaller --distpath dist-${{matrix.os}}_x8664 --onefile --target-architecture x86_64 --name code_x86_64 code.py
+            run: pyinstaller --distpath dist-${{matrix.os}}_x86_64 --onefile --target-architecture x86_64 --name code_x86_64 code.py
 
+
+          - name: Upload binaries to release
+            uses: svenstaro/upload-release-action@v2
+            with:
+              repo_token: ${{ secrets.GITHUB_TOKEN }}
+              file: dist-${{matrix.os}}_x86_64/code_x86_64
+              asset_name: mything
+              tag: ${{ github.ref }}
+              overwrite: true
+              body: "This is my release text"
